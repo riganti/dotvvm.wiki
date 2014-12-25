@@ -1,9 +1,21 @@
 Almost everywhere in rwhtml we can use data binding which connects the View (rwhtml markup) with the ViewModel. The databinding uses the following syntax: 
-```
+```HTML
 
-{bindingType: bindingExpression}
+<element property="{bindingType: bindingExpression}">
 ```
 There are several binding types, the most common are **value** and **command** bindings. The binding expression is a piece of C# code (with many restrictions).
+If you want to use the binding not as a value of attribute, you have to use double curly braces. This might be changed in future.
+```HTML
+
+...some text {{bindingType: bindingExpression}} some text...
+```
+
+It is not possible to use the binding in the attribute value when another content is there:
+```HTML
+<!-- this is illegal !!! -->
+<element property="something {bindingType: bindingExpression}">
+```
+
 
 
 ## Value binding
@@ -43,6 +55,8 @@ Allowed expressions:
 * SomeProperty != OtherProperty
 
 Currently these operators are supported: ==, !=, <, >, <=, >=, +, -, *, /, %, !, ?? and ?:
+
+
 
 
 ## Command binding
