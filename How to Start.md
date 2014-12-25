@@ -16,13 +16,13 @@ Please be patient, the first stable version is planned on February 2015.
 7. In Solution Explorer, click on the project with right mouse button and choose Add / New Item. In the dialog, choose the OWIN Startup Class template.
 8. Put the following code in the Configuration method:
 ```C#
-    var applicationPath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
-    
-    RedwoodConfiguration configuration;
-    app.UseRedwood(applicationPath, out configuration);
-    app.UseStaticFiles(new StaticFileOptions()
-    {
-        FileSystem = new PhysicalFileSystem(applicationPath)
-    });
+var applicationPath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
+
+RedwoodConfiguration configuration;
+app.UseRedwood(applicationPath, out configuration);
+app.UseStaticFiles(new StaticFileOptions()
+{
+    FileSystem = new PhysicalFileSystem(applicationPath)
+});
 ```
 9. Build the web app. It should download all missing NuGet packages and it should compile.
