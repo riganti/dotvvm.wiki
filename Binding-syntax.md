@@ -1,0 +1,122 @@
+Almost everywhere in rwhtml we can use data binding which connects the View (rwhtml markup) with the ViewModel. The databinding uses the following syntax: 
+```
+
+{bindingType: bindingExpression}
+```
+There are several binding types, the most common are **value** and **command** bindings. The binding expression is a piece of C# code (with many restrictions).
+
+
+## Value binding
+This binding allows you to bind a property in the ViewModel with some control's property in the rwhtml file. 
+Consider the following ViewModel:
+```C#
+public class MyViewModel {
+    ...
+    public string Url { get; set; }
+    ...
+}
+```
+
+In the rwhtml markup you can bind the property to the hyperlink:
+```HTML
+
+<a href="{value: Url}">Go To URL</a>
+```
+
+If you run the page and view the page source code, you'll see that Redwood translated the binding to KnockoutJS. This is the HTML that goes to the client:
+```HTML
+
+<a data-bind="attr: { 'href': Url }">Go To URL</a>
+```
+The Redwood.js which we added to the _Scripts_ folder will handle everything so the binding just works.
+
+**value** means that this is a value binding. **Url** is the expression that is evaluated in the ViewModel.
+The expression can only use public properties, access collection elements and there are several operators that are allowed. You cannot call functions from the value binding.
+
+Allowed expressions:
+* SomeProperty
+* SomeProperty.OtherProperty
+* SomeCollection[6]
+* SomeCollection[6].OtherProperty
+* SomeProperty >= 0
+* SomeProperty ? "active" : ""
+* SomeProperty != OtherProperty
+
+Currently these operators are supported: ==, !=, <, >, <=, >=, +, -, *, /, %, !, ?? and ?:
+
+
+## Command binding
+This type of binding allows you to call a function in the ViewModel on the server from the client's browser. 
+Consider the following ViewModel:
+```C#
+public class MyViewModel {
+    ...
+    public void MyFunction() {
+        ...
+    }
+    ...
+}
+```
+
+In the rwhtml markup you can use the Button control and this binding:
+```HTML
+
+<rw:Button Click="{command: MyFunction()}" Text="Submit Form" />
+```
+
+If you run the page and view the page source code, you'll see that Redwood translated the binding to a call to a function in Redwood.js:
+```HTML
+
+<input type="button" onclick="redwood.postBack('root', this, [], 'MyFunction()', '');" value="Submit Form"/>
+```
+
+The function will do AJAX POST request to the server. The request will contain the JSON serialized ViewModel. Server will load it and run the function. Then the ViewModel is serialized again and sent to the client which will apply the changes to the page.
+
+The function in the ViewModel can have parameters. If you need to pass e.g. some id to the function, you can - just put the name of a property from the ViewModel. 
+
+```C#
+public class MyViewModel {
+    ...
+    public List<Task> Tasks { get; set; }
+    public void DeleteTask(int taskId) {
+        ...
+    }
+    ...
+}
+public class Task {
+    public int TaskId { get; set; }
+    public string Name { get; set; }
+}
+```
+
+```HTML
+<rw:Repeater DataSource="{value: Tasks}">
+    <ItemTemplate>
+        <p>
+            <rw:Literal Text="{value: Name}" />
+            <rw:Button Click="{command: _parent.DeleteTask(TaskId)}" Text="Delete" />
+        </p>
+    </ItemTemplate>
+</rw:Repeater>
+```
+
+This is a more complex sample. In the ViewModel we have a collection of tasks and a method DeleteTask that accepts one integer argument. Each Task object has property **Name** and **TaskId**.
+
+In the markup we used the **Repeater** control that takes the **Tasks** collection and renders the **ItemTemplate** for each object in the collection.
+
+The template contains Literal control which just renders the Name property as a text in the page. Then it renders a button that will call the DeleteTask method using the **command** binding.
+
+Notice that we use **_parent.DeleteTask**, because the DeleteTask method is not in the Task class but in the MyViewModel class. The Repeater control switches the _binding context_ on ItemTemplate so the bindings are evaluated in the Task object context and not in the top-level context. 
+You can use the following reserved names in **command** and **value** expressions: 
+* **_root** goes to the top-level ViewModel object.
+* **_parent** goes to the parent context.
+* **_this** goes to the current context. It is useful only if you want to bind directly to the ViewModel object: ``{value: _this}``
+
+Then we pass the **TaskId** as a parameter in the **DeleteTask** method. The TaskId is evaluated in the current context, not in the function context - if you want to use value from parent, you'd have to use the _parent.TaskId.
+
+The syntax of the command binding can not use operators, it can only use property and collection element access:
+* MyFunction()
+* MyFunction(Argument)
+* MyFunction(Argument.Collection[5].Property)
+* Property.MyFunction()
+* Collection[3].Property.MyFunction(Argument)
