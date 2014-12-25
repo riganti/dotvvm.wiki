@@ -15,6 +15,7 @@ Please be patient, the first stable version is planned on February 2015.
 6. Add the NuGet package Microsoft.Owin.StaticFiles.
 7. In Solution Explorer, click on the project with right mouse button and choose Add / New Item. In the dialog, choose the OWIN Startup Class template.
 8. Put the following code in the Configuration method:
+
 ```C#
 var applicationPath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
 
