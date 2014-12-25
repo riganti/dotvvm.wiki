@@ -1,8 +1,8 @@
-In most web applications you need all pages to have common header, menu and footer. Redwood solves this by using **Master Pages**. If you are familiar with ASP.NET WebForms, the concept of master pages is the same in Redwood.
+In most web applications, you need all pages to have common header, menu and footer. Redwood solves this by using **Master Pages**. If you are familiar with ASP.NET WebForms, the concept of master pages is exactly the same.
 
 There is a **master page** that contains the common parts and it also defines one or more **content place holders**. 
 
-Then there is a **content page** that defines several pieces of **content** that will be placed in the **place holders**. The content page also specified which master page it is nested in. 
+Then there is one or more **content pages** that define one or more **contents**. These contents will be placed in the corresponding **place holders** in the master page. The content page also specifies which master page it is nested in using the directive at the top of the file.
 
 It is not possible to make a HTTP request to the master page. It should not be registered in the _Startup.cs_. Only content pages can receive HTTP requests. You can also nest a master page to another master page and so on.
 
