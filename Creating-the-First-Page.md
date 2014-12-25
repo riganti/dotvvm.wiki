@@ -21,7 +21,7 @@ We'll publish Visual Studio extension with project and file templates soon. Unti
 5. Register a route in the Startup.cs file.
     ```C#
 
-    configuration.RouteTable.Add("MyRoute", "page.rwhtml", "/", defaultValues: null);
+    configuration.RouteTable.Add("MyRoute", "page.rwhtml", "/Page", defaultValues: null);
     ```
     The first parameter is route name. It will be used when creating links between pages.
     The second parameter is the path to rhe rwhtml file that will handle the request.
