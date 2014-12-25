@@ -20,6 +20,7 @@ We'll publish Visual Studio extension with project and file templates soon. Unti
 4. Make sure that the namespace, assembly name and class name points to the ViewModel class you created in the second step.
 5. Register a route in the Startup.cs file.
     ```C#
+
     configuration.RouteTable.Add("MyRoute", "page.rwhtml", "/", defaultValues: null);
     ```
     The first parameter is route name. It will be used when creating links between pages.
