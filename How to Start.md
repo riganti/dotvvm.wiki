@@ -17,7 +17,7 @@ Please be patient, the first stable version is planned on February 2015.
 8. Put the following code in the Configuration method:
 
     var applicationPath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
-
+    
     RedwoodConfiguration configuration;
     app.UseRedwood(applicationPath, out configuration);
     app.UseStaticFiles(new StaticFileOptions()
