@@ -13,7 +13,6 @@ We'll publish Visual Studio extension with project and file templates soon. Unti
     <body>
         <!-- Place your content here -->
         
-        <rw:IntegrationScripts />
     </body>
     </html>
     ```
