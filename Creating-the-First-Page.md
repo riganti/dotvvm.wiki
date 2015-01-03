@@ -5,7 +5,7 @@ We'll publish Visual Studio extension with project and file templates soon. Unti
 2. Create a C# class (_e.g. PageViewModel_). Use any convention you like. We recommend to put it in the ViewModels folder in your project and use the same name with *ViewModel suffix. 
 3. Place this code in the .rwhtml page:
     ```HTML
-    @viewModel: MyTestApp.PageViewModel, MyTestApp
+    @viewModel MyTestApp.PageViewModel, MyTestApp
     <html xmlns="http://www.w3.org/1999/xhtml">
     <head>
         <title>Hello from Redwood!</title>
