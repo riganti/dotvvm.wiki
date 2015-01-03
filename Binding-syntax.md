@@ -136,6 +136,42 @@ The syntax of the command binding can not use operators, it can only use propert
 * Collection[3].Property.MyFunction(Argument)
 
 
+
+## Resource binding
+This binding is used to access values from resource files. The syntax is `{resource: Namespace.ResourceFile.ResourceKey}`. If the assembly name is the same as the default namespace, you can use only the part of the namespace relative to the default namespace. 
+For example, if you have a file `Resources\Web\Strings.resx` in your project and you haven't changed the default namespace of the assembly, the syntax will be `{resource: Resources.Web.Strings.KeyFromResxFile}`.
+
+You also need to specify the language that will be used for particular request. In **redwood.json** file, you can change the default culture that will be used for all requests.
+
+```JSON
+{
+    "defaultCulture": "en-US",
+    ...
+}
+```
+
+Also in the ViewModel, you can modify the language used for the request. It is recommended to do this in the Init phase.
+
+```C#
+public class Sample9ViewModel : RedwoodViewModelBase
+{
+    public override Task Init()
+    {
+        var lang = Context.Query["lang"];
+        if (lang == "cs-CZ")
+        {
+            Context.ChangeCurrentCulture("cs-CZ");
+        }
+        else
+        {
+            Context.ChangeCurrentCulture("en-US");
+        }
+        return base.Init();
+    }
+}
+```
+
+
 Currently there are few more binding types but they are useful for control developers only.
 * {controlProperty: expression} is used when we declare the markup user control and we need to access some of the control properties. If the control property is bound to something in the rwhtml file that uses the control, the binding is copied and modified to be evaluated in the same context as the original binding.
 * {controlCommand: expression} is used when we declare the markup user control and we need to call some method in the control.
@@ -146,6 +182,5 @@ Currently there are few more binding types but they are useful for control devel
 We plan to add the following bindings:
 * {queryString: fieldName} will access the parameter from URL
 * {routeParam: paramName} will access the parameter from route
-* {resx: resourceType.propertyName} will access the value from resources
 * {routeUrl: routeName { param = value, param2 = value2 }} will build the URL for a specified route and parameter values
-* {resource: id} will access the resource collection with styles and templates (it will be similar as the ResourceDictionary in WPF - you'll be able to specify resources on a global or local levels).
+* {style: id} will access the resource collection with styles and templates (it will be similar as the ResourceDictionary in WPF - you'll be able to specify resources on a global or local levels).
