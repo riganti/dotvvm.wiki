@@ -39,8 +39,8 @@ You can put something in the rw:ContentPlaceHolder element. If you do so, it wil
 
 ## How the Content Page looks like
 ```HTML
-@viewModel: MyTestApp.MyContentPageViewModel, MyTestApp
-@masterPage: masterpage.rwhtml
+@viewModel MyTestApp.MyContentPageViewModel, MyTestApp
+@masterPage masterpage.rwhtml
 
 <rw:Content ContentPlaceHolderID="MainContent">
     <h1>My Home Page</h1>
