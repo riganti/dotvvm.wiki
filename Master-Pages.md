@@ -28,7 +28,6 @@ It is not possible to make a HTTP request to the master page. It should not be r
             </div>
         </div>
     </div>
-    <rw:IntegrationScripts />
 </body>
 </html>
 ```
