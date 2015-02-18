@@ -11,7 +11,7 @@ When **PostBack.Update** is specified, the HTML of the control is sent to the cl
 
 
 ## Server-side Rendering
-Most controls allow to use the **Render.Mode** property. There are two possible values of the property - **Client** (default) and **Server**.
+Most controls allow to use the **RenderSettings.Mode** property. There are two possible values of the property - **Client** (default) and **Server**.
 
 In the **Client** mode, the bindings are translated to the Knockout expressions and all the magic is done on the client.
 
