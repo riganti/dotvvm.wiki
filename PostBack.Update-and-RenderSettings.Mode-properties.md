@@ -17,4 +17,4 @@ In the **Client** mode, the bindings are translated to the Knockout expressions 
 
 In the **Server** mode the bindings are evaluated on the server and the output HTML does not contain any Knockout stuff. You'll need this mode for sites that must be optimized for search engines (e-shops, blogs, magazines etc.). 
 
-Note that even if you use Server mode for everything, the all Redwood features don't work without javascript. The page content can be displayed without javascript when the whole page renders in the server mode. But even in the server mode, you won't be able to do a postback without javascript.
+Please note that even if you use Server mode for everything, the application won't be fully functional then the client has the javascript disabled. The page content can be displayed without javascript when the whole page renders in the server mode. But even in the server mode, you won't be able to do a postback without javascript.
