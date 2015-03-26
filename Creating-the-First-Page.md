@@ -27,11 +27,10 @@ Make sure that the namespace, assembly name and class name points to the ViewMod
 ## Routing
 To make things work, you'll also need to register the entry in the route table. Open the Startup.cs file and add this line after the last route registration.
 ```C#
-
     configuration.RouteTable.Add("MyRoute", "page.rwhtml", "/Page", defaultValues: null);
 ```
 
-    The first parameter is route name. You'll need it when you want to generate a hyperlink that targets the specified page.
-    The second parameter is the path to the rwhtml file that will handle the request. If the file is in the Views folder, the value will be "Views/page.rwhtml". 
-    The third parameter is the URL pattern that determines whether the route will be used or not.
-    The fourth parameter specifies default values of route parameters. The parameters in route are placed in curly braces `/products/{ProductId}`. The default value will be used when nothing was passed on that place in the URL.
++ The first parameter is route name. You'll need it when you want to generate a hyperlink that targets the specified page.
++ The second parameter is the path to the rwhtml file that will handle the request. If the file is in the Views folder, the value will be "Views/page.rwhtml". 
++ The third parameter is the URL pattern that determines whether the route will be used or not.
++ The fourth parameter specifies default values of route parameters. The parameters in route are placed in curly braces `/products/{ProductId}`. The default value will be used when nothing was passed on that place in the URL.
