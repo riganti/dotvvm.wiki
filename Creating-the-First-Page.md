@@ -8,6 +8,7 @@ We recommend to give the viewmodel the same name as the page and add the "ViewMo
 
 ## Example RWHTML
 The page.rwhtml page looks like this:
+
     ```HTML
     @viewModel MyTestApp.PageViewModel, MyTestApp
     <html xmlns="http://www.w3.org/1999/xhtml">
@@ -20,6 +21,7 @@ The page.rwhtml page looks like this:
     </body>
     </html>
     ```
+
 Make sure that the namespace, assembly name and class name points to the ViewModel class you created in the second step. To be really sure, you can delete the content after the @viewmodel and write it by yourself - the IntelliSense will help you with picking the correct type.
 
 
