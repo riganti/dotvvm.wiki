@@ -1,10 +1,10 @@
-Almost everywhere in rwhtml we can use data binding which connects the View (rwhtml markup) with the ViewModel. The databinding uses the following syntax: 
+We can use data binding almost everywhere in the RWHTML. The databinding connects the View (RWHTML markup) with the ViewModel. The databinding uses the following syntax: 
 ```HTML
 
 <element property="{bindingType: bindingExpression}">
 ```
-There are several binding types, the most common are **value** and **command** bindings. The binding expression is a piece of C# code (with many restrictions).
-If you want to use the binding not as a value of attribute, you have to use double curly braces. This might be changed in future.
+There are several binding types, the most common are **value** and **command** bindings. The binding expression is a piece of C# code (however there are many restrictions).
+If you want to use the binding not as a value of attribute, you have to use double curly braces. This is because of `<script>` and `<style>` elements that can appear in the page and where the curly braces have special meaning.
 ```HTML
 
 ...some text {{bindingType: bindingExpression}} some text...
@@ -19,7 +19,7 @@ It is not possible to use the binding in the attribute value when another conten
 
 
 ## Value binding
-This binding allows you to bind a property in the ViewModel with some control's property in the rwhtml file. 
+This binding allows you to bind a property in the ViewModel with some control's property in the RWHTML file. 
 Consider the following ViewModel:
 ```C#
 public class MyViewModel {
@@ -29,7 +29,7 @@ public class MyViewModel {
 }
 ```
 
-In the rwhtml markup you can bind the property to the hyperlink:
+In the RWHTML markup you can bind the property to the hyperlink:
 ```HTML
 
 <a href="{value: Url}">Go To URL</a>
@@ -40,19 +40,18 @@ If you run the page and view the page source code, you'll see that Redwood trans
 
 <a data-bind="attr: { 'href': Url }">Go To URL</a>
 ```
-The Redwood.js which we added to the _Scripts_ folder will handle everything so the binding just works.
 
 **value** means that this is a value binding. **Url** is the expression that is evaluated in the ViewModel.
 The expression can only use public properties, access collection elements and there are several operators that are allowed. You cannot call functions from the value binding.
 
 Allowed expressions:
-* SomeProperty
-* SomeProperty.OtherProperty
-* SomeCollection[6]
-* SomeCollection[6].OtherProperty
-* SomeProperty >= 0
-* SomeProperty ? "active" : ""
-* SomeProperty != OtherProperty
+* `SomeProperty`
+* `SomeProperty.OtherProperty`
+* `SomeCollection[6]`
+* `SomeCollection[6].OtherProperty`
+* `SomeProperty >= 0`
+* `SomeProperty ? "active" : ""`
+* `SomeProperty != OtherProperty`
 
 Currently these operators are supported: ==, !=, <, >, <=, >=, +, -, *, /, %, !, ?? and ?:
 
@@ -84,9 +83,9 @@ If you run the page and view the page source code, you'll see that Redwood trans
 <input type="button" onclick="redwood.postBack('root', this, [], 'MyFunction()', '');" value="Submit Form"/>
 ```
 
-The function will do AJAX POST request to the server. The request will contain the JSON serialized ViewModel. Server will load it and run the function. Then the ViewModel is serialized again and sent to the client which will apply the changes to the page.
+The function makes AJAX POST request to the server. The request contains the JSON serialized ViewModel. When it arrives to the server, the server loads it and executes the function. Then, the ViewModel is serialized again and sent to the client which will apply the changes to the page.
 
-The function in the ViewModel can have parameters. If you need to pass e.g. some id to the function, you can - just put the name of a property from the ViewModel. 
+The function in the ViewModel can have arguments. If you need to pass e.g. some id to the function, you can - just put the name of a property from the ViewModel. 
 
 ```C#
 public class MyViewModel {
@@ -114,26 +113,26 @@ public class Task {
 </rw:Repeater>
 ```
 
-This is a more complex sample. In the ViewModel we have a collection of tasks and a method DeleteTask that accepts one integer argument. Each Task object has property **Name** and **TaskId**.
+This is quite a complex sample. In the ViewModel, we have a collection of tasks and a method DeleteTask that accepts one integer argument. Each Task object has property **Name** and **TaskId**.
 
-In the markup we used the **Repeater** control that takes the **Tasks** collection and renders the **ItemTemplate** for each object in the collection.
+In the markup we used the **Repeater** control that takes items from the **Tasks** collection and renders the **ItemTemplate** for each item in the collection.
 
-The template contains Literal control which just renders the Name property as a text in the page. Then it renders a button that will call the DeleteTask method using the **command** binding.
+The template contains Literal control which just renders the Name property as a text in the page. Then, it renders a button that calls the DeleteTask method using the **command** binding.
 
-Notice that we use **_parent.DeleteTask**, because the DeleteTask method is not in the Task class but in the MyViewModel class. The Repeater control switches the _binding context_ on ItemTemplate so the bindings are evaluated in the Task object context and not in the top-level context. 
+Notice that we use **_parent.DeleteTask**, because the DeleteTask method is not in the `Task` class, but in the `MyViewModel` class. The Repeater control switches the _binding context_ on ItemTemplate so the bindings are evaluated in the `Task` object context and not in the top-level context. 
 You can use the following reserved names in **command** and **value** expressions: 
-* **_root** goes to the top-level ViewModel object.
-* **_parent** goes to the parent context.
-* **_this** goes to the current context. It is useful only if you want to bind directly to the ViewModel object: ``{value: _this}``
+* `_root` goes to the top-level ViewModel object.
+* `_parent` goes to the parent context.
+* `_this` goes to the current context. It is useful only if you want to bind directly to the ViewModel object (e.g. if you want to display a collection of strings): ``{value: _this}``
 
-Then we pass the **TaskId** as a parameter in the **DeleteTask** method. The TaskId is evaluated in the current context, not in the function context - if you want to use value from parent, you'd have to use the _parent.TaskId.
+Then we pass the `TaskId` as a parameter in the `DeleteTask` method. The TaskId is also evaluated in the current binding context, not in the function context - if you want to use value from parent, you'd have to use the `_parent.TaskId`.
 
 The syntax of the command binding can not use operators, it can only use property and collection element access:
-* MyFunction()
-* MyFunction(Argument)
-* MyFunction(Argument.Collection[5].Property)
-* Property.MyFunction()
-* Collection[3].Property.MyFunction(Argument)
+* `MyFunction()`
+* `MyFunction(Argument)`
+* `MyFunction(Argument.Collection[5].Property)`
+* `Property.MyFunction()`
+* `Collection[3].Property.MyFunction(Argument)`
 
 
 
@@ -150,7 +149,7 @@ You also need to specify the language that will be used for particular request. 
 }
 ```
 
-Also in the ViewModel, you can modify the language used for the request. It is recommended to do this in the Init phase.
+In the ViewModel, you can modify the language used for the request. It is recommended to do this in the `Init` phase.
 
 ```C#
 public class Sample9ViewModel : RedwoodViewModelBase
@@ -173,7 +172,7 @@ public class Sample9ViewModel : RedwoodViewModelBase
 
 
 Currently there are few more binding types but they are useful for control developers only.
-* {controlProperty: expression} is used when we declare the markup user control and we need to access some of the control properties. If the control property is bound to something in the rwhtml file that uses the control, the binding is copied and modified to be evaluated in the same context as the original binding.
+* {controlProperty: expression} is used when we declare the markup user control and we need to access some of the control properties. If the control property is bound to something in the RWHTML file that uses the control, the binding is copied and modified to be evaluated in the same context as the original binding.
 * {controlCommand: expression} is used when we declare the markup user control and we need to call some method in the control.
 * {controlState: propertyName} is used when we need to bind to the value which is stored in the control state (a collection that persists internal state of the control which is not bound to the ViewModel). This binding might be allowed to use only from C# code and not from markup because it should be used only in very special cases.
 
@@ -182,5 +181,5 @@ Currently there are few more binding types but they are useful for control devel
 We plan to add the following bindings:
 * {queryString: fieldName} will access the parameter from URL
 * {routeParam: paramName} will access the parameter from route
-* {routeUrl: routeName { param = value, param2 = value2 }} will build the URL for a specified route and parameter values
+* {routeUrl: routeName(param, value, param2, value2)} will build the URL for a specified route and parameter values
 * {style: id} will access the resource collection with styles and templates (it will be similar as the ResourceDictionary in WPF - you'll be able to specify resources on a global or local levels).
