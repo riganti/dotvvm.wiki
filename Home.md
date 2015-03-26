@@ -5,6 +5,7 @@ Here you can find some information about Redwood and how to use it. We'll do our
     + [Creating the first page](Creating The First Page)
     + [Master Pages](Master Pages)
     + [Binding syntax](Binding Syntax)
+    + [ViewModels](ViewModels)
     + [Built-in Controls](Built-in Controls)
     + [Validation](Validation)
     + [PostBack.Update and RenderSettings.Mode Properties](PostBack.Update and RenderSettings.Mode Properties)
