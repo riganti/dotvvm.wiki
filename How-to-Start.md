@@ -1,4 +1,4 @@
-Redwood is currently in version 0.5. It is an early preview and we don't have a NuGet package yet. We'll create it soon. We'll try to do as little breaking changes in RWHTML and binding syntax however it is not always possible. Until version 1.0, the API is not considered as 100% stable.
+Redwood is currently in version 0.8. It is an early preview and we don't have a NuGet package yet. We'll create it soon. We'll try to do as little breaking changes in RWHTML and binding syntax however it is not always possible. Until version 1.0, the API is not considered as 100% stable.
 
 ## Instructions
 
