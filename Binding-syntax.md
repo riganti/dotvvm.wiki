@@ -53,9 +53,7 @@ Allowed expressions:
 * `SomeProperty ? "active" : ""`
 * `SomeProperty != OtherProperty`
 
-Currently these operators are supported: ==, !=, <, >, <=, >=, +, -, *, /, %, !, ?? and ?:
-
-
+Currently almost all operators are supported and also `ICollection.Count` and `Array.Length` properties are correctly translated to knockout binding.
 
 
 ## Command binding
@@ -77,10 +75,10 @@ In the rwhtml markup you can use the Button control and this binding:
 <rw:Button Click="{command: MyFunction()}" Text="Submit Form" />
 ```
 
-If you run the page and view the page source code, you'll see that Redwood translated the binding to a call to a function in Redwood.js:
+If you run the page and view the page source code, you'll see that Redwood translated the binding to a call to a function in DotVVM.js:
 ```HTML
 
-<input type="button" onclick="redwood.postBack('root', this, [], 'MyFunction()', '');" value="Submit Form"/>
+<input type="button" onclick="dotvvm.postBack('root', this, [], 'id of the binding', '');" value="Submit Form"/>
 ```
 
 The function makes AJAX POST request to the server. The request contains the JSON serialized ViewModel. When it arrives to the server, the server loads it and executes the function. Then, the ViewModel is serialized again and sent to the client which will apply the changes to the page.
@@ -123,15 +121,16 @@ Notice that we use **_parent.DeleteTask**, because the DeleteTask method is not 
 You can use the following reserved names in **command** and **value** expressions: 
 * `_root` goes to the top-level ViewModel object.
 * `_parent` goes to the parent context.
-* `_this` goes to the current context. It is useful only if you want to bind directly to the ViewModel object (e.g. if you want to display a collection of strings): ``{value: _this}``
+* `_parent{#number}` goes to the parent #number times
+* `_this` goes to the current context. It is useful only if you want to bind directly to the ViewModel object (e.g. if you want to display a collection of strings, or pass current data context to method): ``{value: _this}``
 
 Then we pass the `TaskId` as a parameter in the `DeleteTask` method. The TaskId is also evaluated in the current binding context, not in the function context - if you want to use value from parent, you'd have to use the `_parent.TaskId`.
 
-The syntax of the command binding can not use operators, it can only use property and collection element access:
+The command binding is translated to delegate and you can use virtually any C# expression. There are some limitations but simple expression should work.
 * `MyFunction()`
 * `MyFunction(Argument)`
-* `MyFunction(Argument.Collection[5].Property)`
-* `Property.MyFunction()`
+* `MyFunction(Argument.Collection[5].Property * 2)`
+* `Property.MyFunction(42, "test")`
 * `Collection[3].Property.MyFunction(Argument)`
 
 
@@ -140,7 +139,7 @@ The syntax of the command binding can not use operators, it can only use propert
 This binding is used to access values from resource files. The syntax is `{resource: Namespace.ResourceFile.ResourceKey}`. If the assembly name is the same as the default namespace, you can use only the part of the namespace relative to the default namespace. 
 For example, if you have a file `Resources\Web\Strings.resx` in your project and you haven't changed the default namespace of the assembly, the syntax will be `{resource: Resources.Web.Strings.KeyFromResxFile}`.
 
-You also need to specify the language that will be used for particular request. In **redwood.json** file, you can change the default culture that will be used for all requests.
+You also need to specify the language that will be used for particular request. In **dotvvm.json** file, you can change the default culture that will be used for all requests.
 
 ```JSON
 {
@@ -175,11 +174,9 @@ Currently there are few more binding types but they are useful for control devel
 * {controlProperty: expression} is used when we declare the markup user control and we need to access some of the control properties. If the control property is bound to something in the RWHTML file that uses the control, the binding is copied and modified to be evaluated in the same context as the original binding.
 * {controlCommand: expression} is used when we declare the markup user control and we need to call some method in the control.
 * {controlState: propertyName} is used when we need to bind to the value which is stored in the control state (a collection that persists internal state of the control which is not bound to the ViewModel). This binding might be allowed to use only from C# code and not from markup because it should be used only in very special cases.
-
-
+* {staticCommand: method call} is simpler command bidning. Does not launch full postback but only send the method argument and its identifier to server and the server only runs the method. [More info at separate page](Static command)
 
 We plan to add the following bindings:
 * {queryString: fieldName} will access the parameter from URL
 * {routeParam: paramName} will access the parameter from route
 * {routeUrl: routeName(param, value, param2, value2)} will build the URL for a specified route and parameter values
-* {style: id} will access the resource collection with styles and templates (it will be similar as the ResourceDictionary in WPF - you'll be able to specify resources on a global or local levels).
