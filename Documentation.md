@@ -1,0 +1,1 @@
+The wiki has been moved to the **[DotVVM site](http://www.dotvvm.com/docs)**.
