@@ -1,4 +1,5 @@
 After a bunch of discussions with @exyi and other guys, we have finished the design document of the the REST API bindings.
+Post any suggestions or comments to to the [issue #282](https://github.com/riganti/dotvvm/issues/282).
 
 ## Step 1 - Swagger Metadata
 
