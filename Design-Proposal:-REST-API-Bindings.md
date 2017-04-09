@@ -18,19 +18,19 @@ The API should be configurable, at least with Base API variables.
 ```
 var apiConfiguration = new RestApiBindingVariableConfiguration() 
 {
-	BaseUrl = "http://localhost:1234/",
-	
-	// the API contains several endpoints - we can expose each one to _api.Orders, _api.Companies etc.
-	Endpoints = {
-		new RestApiEndpoint() 
-		{ 
-			Name = "Companies",								// the endpoint will be exposed as _api.Companies
-			ServerClientType = typeof(CompaniesClient),		// type of generated C# client
-			ClientClassName = "CompaniesClient",			// JS exported class name
-			ClientResourceName = "MyApiClient"				// JS resource name			
-		},
-		...
-	}
+    BaseUrl = "http://localhost:1234/",
+    
+    // the API contains several endpoints - we can expose each one to _api.Orders, _api.Companies etc.
+    Endpoints = {
+        new RestApiEndpoint() 
+        { 
+            Name = "Companies",                         // the endpoint will be exposed as _api.Companies
+            ServerClientType = typeof(CompaniesClient), // type of generated C# client
+            ClientClassName = "CompaniesClient",        // JS exported class name
+            ClientResourceName = "MyApiClient"          // JS resource name            
+        },
+        ...
+    }
 };
 config.Bindings.Variables.Register("_api", new RestApiBindingVariableProvider(apiConfiguration));
 ```
@@ -140,8 +140,8 @@ local storage data when the REST API call is in progress, or when it fails.
 3. *Complex Object Transforms*: The proposed way cannot deal with the situation where the API returns the following object:
 ```
 {
-	"items": [ ... ],
-	"totalRows": 160
+    "items": [ ... ],
+    "totalRows": 160
 }
 ```
 
